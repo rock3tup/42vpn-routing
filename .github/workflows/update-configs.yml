@@ -37,8 +37,8 @@ jobs:
           set -euo pipefail
           export TZ=UTC
 
-          GEOIP_REPO="rock3tup/roscomvpn-geoip"
-          GEOSITE_REPO="rock3tup/roscomvpn-geosite"
+          GEOIP_REPO="rock3tup/42vpn-geoip"
+          GEOSITE_REPO="rock3tup/42vpn-geosite"
 
           latest_tag() {
             git ls-remote --tags "https://github.com/${1}.git" \
@@ -116,8 +116,8 @@ jobs:
           set -euo pipefail
           export TZ=UTC
 
-          GEOIP_REPO="rock3tup/roscomvpn-geoip"
-          GEOSITE_REPO="rock3tup/roscomvpn-geosite"
+          GEOIP_REPO="rock3tup/42vpn-geoip"
+          GEOSITE_REPO="rock3tup/42vpn-geosite"
 
           latest_tag() {
             git ls-remote --tags "https://github.com/${1}.git" \
