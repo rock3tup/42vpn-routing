@@ -8,8 +8,8 @@
 
 ## Связанные репозитории
 
-- `rock3tup/roscomvpn-geoip` — собирает `geoip.dat` (патч: Сбер `/32`).
-- `rock3tup/roscomvpn-geosite` — собирает `geosite.dat` (патчи: `sberbank.ru` в whitelist, Microsoft login/office).
+- `rock3tup/42vpn-geoip` — собирает `geoip.dat` (патч: Сбер `/32`).
+- `rock3tup/42vpn-geosite` — собирает `geosite.dat` (патчи: `sberbank.ru` в whitelist, Microsoft login/office).
 - Этот репозиторий — только правила и ссылки.
 
 ## Что изменено по сравнению с upstream
@@ -27,21 +27,21 @@
 ## Как работает workflow
 
 - Триггеры: `workflow_dispatch`, push в `main`, `repository_dispatch`, cron каждые 6 часов.
-- Находит последний 12-значный тег в `rock3tup/roscomvpn-geoip` и `...-geosite` (`git ls-remote --tags`).
+- Находит последний 12-значный тег в `rock3tup/42vpn-geoip` и `...-geosite` (`git ls-remote --tags`).
 - Если тег новее `LastUpdated` в JSON — меняет только 3 поля: `LastUpdated`, `Geoipurl`, `Geositeurl`; пересобирает base64-диплинки; коммитит и пушит.
 - **Не перезаписывает** `DirectSites`/`ProxySites`/`BlockSites` — ручные правки правил сохраняются.
 - Deploy-job удалён. Секреты `DEPLOY_SSH_KEY`/`DEPLOY_SERVERS` не нужны и не должны добавляться.
 - Важно: push в форк может не триггерить workflow. Запускать вручную:
   ```bash
-  gh workflow run update-configs.yml -R rock3tup/roscomvpn-routing --ref main
-  gh run list -R rock3tup/roscomvpn-routing -L 3
+  gh workflow run update-configs.yml -R rock3tup/42vpn-routing --ref main
+  gh run list -R rock3tup/42vpn-routing -L 3
   ```
 
 ## Как подключено к панели подписок
 
 - Панель подписок настроена на raw-URL этого файла:
   ```
-  https://raw.githubusercontent.com/rock3tup/roscomvpn-routing/main/HAPP/DEFAULT.JSON
+  https://raw.githubusercontent.com/rock3tup/42vpn-routing/main/HAPP/DEFAULT.JSON
   ```
 - Панель сама скачивает JSON и отдаёт клиентам готовый `happ://`-заголовок. Клиенты ничего не качают с GitHub напрямую, кроме `geoip.dat`/`geosite.dat`.
 - После изменения JSON/URL: обновить кэш панели (до 10 минут) и подписку в клиенте.
@@ -49,14 +49,14 @@
 ## URL для geo-файлов
 
 - В JSON используются:
-  `https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geoip@<tag>/release/geoip.dat`
-  `https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geosite@<tag>/release/geosite.dat`
+  `https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@<tag>/release/geoip.dat`
+  `https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geosite@<tag>/release/geosite.dat`
 - Такие URL корректны **только если тег создан после сборки** (в наших geo-форках это исправлено).
 - Проверка: sha256 с jsDelivr должен совпадать с release asset:
   ```bash
   TAG=<tag>
-  curl -fsSL "https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geoip@${TAG}/release/geoip.dat" | shasum -a 256
-  curl -fsSL "https://github.com/rock3tup/roscomvpn-geoip/releases/download/${TAG}/geoip.dat.sha256"
+  curl -fsSL "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@${TAG}/release/geoip.dat" | shasum -a 256
+  curl -fsSL "https://github.com/rock3tup/42vpn-geoip/releases/download/${TAG}/geoip.dat.sha256"
   ```
 - Если jsDelivr отдаёт старое (кэш/старый тег) — использовать release-asset URL:
   `https://github.com/rock3tup/<repo>/releases/download/<tag>/<file>`.
@@ -69,7 +69,7 @@
    - `geosite`: `APPLE` 98 (включая `mzstatic.com`), `MICROSOFT` ≥ 75 (`login.microsoftonline.com`, `office.com`), `WHITELIST` ≥ 467 (`sberbank.ru`).
 2. Запустить workflow, проверить, что JSON обновился:
    ```bash
-   gh api repos/rock3tup/roscomvpn-routing/contents/HAPP/DEFAULT.JSON \
+   gh api repos/rock3tup/42vpn-routing/contents/HAPP/DEFAULT.JSON \
      --jq '.content' | base64 -d | jq '{LastUpdated,Geoipurl,Geositeurl}'
    ```
 3. Живой тест на устройстве (VPN включён):
@@ -114,5 +114,5 @@
 ## Полезное
 
 - Upstream: https://github.com/hydraponique/roscomvpn-routing
-- Сестринские форки: `rock3tup/roscomvpn-geoip`, `rock3tup/roscomvpn-geosite`.
+- Сестринские форки: `rock3tup/42vpn-geoip`, `rock3tup/42vpn-geosite`.
 - Владелец: `rock3tup`; `gh` уже авторизован, scopes: `repo`, `workflow`, `gist`, `read:org`.
