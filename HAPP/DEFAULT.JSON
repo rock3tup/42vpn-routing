@@ -1,5 +1,5 @@
 {
-  "Name": "RoscomVPN",
+  "Name": "42VPN",
   "GlobalProxy": "true",
   "UseChunkFiles": "true",
   "RemoteDns": "8.8.8.8",
@@ -12,7 +12,7 @@
   "DomesticDNSIP": "77.88.8.8",
   "Geoipurl": "https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geoip@202612120649/release/geoip.dat",
   "Geositeurl": "https://cdn.jsdelivr.net/gh/rock3tup/roscomvpn-geosite@202612120649/release/geosite.dat",
-  "LastUpdated": "1797058408",
+  "LastUpdated": "1797058707",
   "DnsHosts": {
     "lkfl2.nalog.ru": "213.24.64.175",
     "lknpd.nalog.ru": "213.24.64.181"
