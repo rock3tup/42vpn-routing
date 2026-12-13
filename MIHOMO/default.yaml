@@ -401,6 +401,7 @@ rules:
   - RULE-SET,torrent-domains,DIRECT
   - RULE-SET,google-play,PROXY
   - RULE-SET,twitch-ads,PROXY
+  - DOMAIN-SUFFIX,playlist.live-video.net,PROXY
   - RULE-SET,youtube,📺 Youtube
   - RULE-SET,telegram-ips,PROXY,no-resolve
   - RULE-SET,telegram,PROXY

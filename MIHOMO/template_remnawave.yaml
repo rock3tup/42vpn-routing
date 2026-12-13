@@ -442,6 +442,7 @@ rules:
   # --- Сервисы через PROXY ---
   - RULE-SET,google-play,PROXY
   - RULE-SET,twitch-ads,PROXY                      # домены Twitch Ads — через PROXY (фикс качества)
+  - DOMAIN-SUFFIX,playlist.live-video.net,PROXY    # per-variant playlist Twitch -> PROXY (лестница 1080p)
   - RULE-SET,youtube,📺 Youtube
   - RULE-SET,telegram-ips,PROXY,no-resolve          # прямые подключения Telegram по IP
   - RULE-SET,telegram,PROXY
