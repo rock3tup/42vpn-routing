@@ -24,6 +24,23 @@
    - `LastUpdated` обновляется workflow, чтобы клиенты перечитали профиль.
 3. В `DirectSites`/`BlockSites` правила upstream сохранены; Сбер и App Store чинятся на уровне geo-баз, а не добавлением `domain:` в JSON.
 
+## Twitch: весь трафик → PROXY (2026-12-13)
+
+**Сейчас:** `geosite:twitch` стоит в `ProxySites` — Twitch целиком (UI, чат, плейлист, видеосегменты, VOD) идёт через VPN. `geosite:twitch-ads` и `domain:playlist.live-video.net` остаются в `ProxySites` (дублирование безопасно, порядок внутри блока не важен).
+
+**Почему:** с 23–24.06.2025 Twitch сам режет российским IP качество до 720p60. Раньше это обходилось сплитом «control plane через VPN, видео напрямую». В декабре 2026 прямой видеотракт дополнительно деградировал: замеры 13.12.2026 — напрямую **0,55 Мбит/с**, через туннель **~30 Мбит/с**, сервер→Twitch CDN **665 Мбит/с**. При 720p60 = 3,4 и 1080p60 = 7,8 Мбит/с прямой поток нерабочий, поэтому видео тоже уводится в туннель.
+
+**Как было изначально (для возврата в будущем):**
+
+- `DirectSites`: `"geosite:twitch"` (между `geosite:steam` и `geosite:pinterest`);
+- `ProxySites`: только `"geosite:twitch-ads"`, `"domain:playlist.live-video.net"`;
+- Mihomo: `RULE-SET,twitch,DIRECT`;
+- смысл: `gql`/`usher`/`playlist` (и реклама) через VPN → Twitch считает зрителя не-РФ и отдаёт 1080p; сегменты качаются напрямую → трафик сервера почти нулевой.
+
+**Как вернуть:** перенести `"geosite:twitch"` из `ProxySites` в `DirectSites` (на прежнее место), в Mihomo вернуть `twitch,DIRECT`, поднять `LastUpdated`, push. Пересборка geosite не нужна.
+
+**Цена текущего режима:** 1080p60 — ~3,5 ГБ/ч, 720p60 — ~1,5 ГБ/ч эгресса сервера.
+
 ## Как работает workflow
 
 - Триггеры: `workflow_dispatch`, push в `main`, `repository_dispatch`, cron каждые 6 часов.

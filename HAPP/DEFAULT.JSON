@@ -12,7 +12,7 @@
   "DomesticDNSIP": "77.88.8.8",
   "Geoipurl": "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@202612121803/release/geoip.dat",
   "Geositeurl": "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geosite@202612121804/release/geosite.dat",
-  "LastUpdated": "1797183740",
+  "LastUpdated": "1797184605",
   "DnsHosts": {
     "lkfl2.nalog.ru": "213.24.64.175",
     "lknpd.nalog.ru": "213.24.64.181"
@@ -28,7 +28,6 @@
     "geosite:riot",
     "geosite:escapefromtarkov",
     "geosite:steam",
-    "geosite:twitch",
     "geosite:pinterest",
     "geosite:faceit"
   ],
@@ -41,6 +40,7 @@
     "geosite:github",
     "geosite:twitch-ads",
     "domain:playlist.live-video.net",
+    "geosite:twitch",
     "geosite:youtube",
     "geosite:telegram"
   ],

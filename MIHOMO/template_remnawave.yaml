@@ -24,7 +24,7 @@
 #   • Торренты (домены/клиенты)             → DIRECT
 #   • Microsoft, Apple                      → DIRECT
 #   • Российские домены (category-ru), ru-apps → DIRECT
-#   • Twitch, Pinterest                     → DIRECT
+#   • Twitch (весь, включая видео)          → PROXY
 #   • YouTube, Telegram, GitHub             → PROXY
 #   • Discord (домены/процессы)             → 💬 Discord.exe
 #   • Игровые сервисы                       → 🎮 Игры
@@ -441,8 +441,8 @@ rules:
 
   # --- Сервисы через PROXY ---
   - RULE-SET,google-play,PROXY
-  - RULE-SET,twitch-ads,PROXY                      # домены Twitch Ads — через PROXY (фикс качества)
-  - DOMAIN-SUFFIX,playlist.live-video.net,PROXY    # per-variant playlist Twitch -> PROXY (лестница 1080p)
+  - RULE-SET,twitch-ads,PROXY                      # домены Twitch Ads — через PROXY
+  - DOMAIN-SUFFIX,playlist.live-video.net,PROXY    # per-variant playlist Twitch -> PROXY
   - RULE-SET,youtube,📺 Youtube
   - RULE-SET,telegram-ips,PROXY,no-resolve          # прямые подключения Telegram по IP
   - RULE-SET,telegram,PROXY
@@ -458,7 +458,7 @@ rules:
   - RULE-SET,faceit,🎮 Игры
 
   # --- Сервисы в DIRECT ---
-  - RULE-SET,twitch,DIRECT
+  - RULE-SET,twitch,PROXY                          # Twitch целиком → PROXY (в РФ режут видео-CDN)
   - RULE-SET,microsoft,DIRECT
   - RULE-SET,apple,DIRECT
   - RULE-SET,pinterest,DIRECT
