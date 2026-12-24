@@ -10,9 +10,9 @@
   "DomesticDNSType": "DoH",
   "DomesticDNSDomain": "https://77.88.8.8/dns-query",
   "DomesticDNSIP": "77.88.8.8",
-  "Geoipurl": "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@202612230949/release/geoip.dat",
+  "Geoipurl": "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geoip@202612241007/release/geoip.dat",
   "Geositeurl": "https://cdn.jsdelivr.net/gh/rock3tup/42vpn-geosite@202612190716/release/geosite.dat",
-  "LastUpdated": "1798031010",
+  "LastUpdated": "1798117918",
   "DnsHosts": {
     "lkfl2.nalog.ru": "213.24.64.175",
     "lknpd.nalog.ru": "213.24.64.181"
