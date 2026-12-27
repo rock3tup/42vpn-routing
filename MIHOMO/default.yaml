@@ -413,7 +413,7 @@ rules:
   - RULE-SET,escapefromtarkov,🎮 Игры
   - RULE-SET,steam,🎮 Игры
   - RULE-SET,faceit,🎮 Игры
-  - RULE-SET,twitch,DIRECT
+  - RULE-SET,twitch,PROXY                          # Twitch целиком → PROXY (в РФ режут видео-CDN)
   - RULE-SET,microsoft,DIRECT
   - RULE-SET,apple,DIRECT
   - RULE-SET,pinterest,DIRECT
