@@ -24,18 +24,19 @@
    - `LastUpdated` обновляется workflow, чтобы клиенты перечитали профиль.
 3. В `DirectSites`/`BlockSites` правила upstream сохранены; Сбер и App Store чинятся на уровне geo-баз, а не добавлением `domain:` в JSON.
 
-## Twitch: сплит direct/ads-proxy (включён 2026-12-29)
+## Twitch: весь трафик → PROXY (2026-12-29, после теста сплита)
 
-**Сейчас:**
+**Сейчас:** `geosite:twitch` в `ProxySites` — Twitch целиком (UI, чат, плейлист, видеосегменты, VOD) идёт через VPN. `geosite:twitch-ads` и `domain:playlist.live-video.net` остаются в `ProxySites`.
+
+**История:** 13.12.2026 весь `geosite:twitch` уводили в proxy из-за деградации прямого видеотракта. 27.12.2026 и 29.12.2026 сплит `twitch` → direct пробовали — смотреть Twitch было невозможно, возвращали весь `geosite:twitch` в proxy.
+
+**Исходный сплит (если понадобится снова):**
 
 - `DirectSites`: `"geosite:twitch"` (между `geosite:steam` и `geosite:pinterest`);
 - `ProxySites`: только `"geosite:twitch-ads"`, `"domain:playlist.live-video.net"`;
-- Mihomo: `RULE-SET,twitch,DIRECT`;
-- смысл: основной трафик и видео Twitch идут напрямую, через VPN — только реклама и служебный playlist (для качества).
+- Mihomo: `RULE-SET,twitch,DIRECT`.
 
-**История:** 13.12.2026 весь `geosite:twitch` уводили в proxy из-за деградации прямого видеотракта. 27.12.2026 сплит пробовали, откатили из-за невозможности смотреть, 29.12.2026 по просьбе владельца включён снова.
-
-**Как вернуть весь Twitch в proxy:** перенести `"geosite:twitch"` из `DirectSites` в `ProxySites`, в Mihomo заменить `twitch,DIRECT` на `twitch,PROXY`, поднять `LastUpdated`, push. Пересборка geosite не нужна.
+**Как включить сплит:** перенести `"geosite:twitch"` из `ProxySites` в `DirectSites` (на прежнее место), в Mihomo заменить `twitch,PROXY` на `twitch,DIRECT`, поднять `LastUpdated`, push. Пересборка geosite не нужна.
 
 ## Как работает workflow
 
